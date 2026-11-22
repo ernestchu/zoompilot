@@ -361,6 +361,12 @@ inline static std::unordered_map<std::string, ParamKeyAttributes> keys = {
     // the comma's own download of the big-model pick, for the models panel, and
     // the user's say that this download may use cellular (cleared when it ends)
     {"JetlinkFetch", {CLEAR_ON_MANAGER_START, JSON}},
+    // dioramad (the diorama_repo submodule) streams the drive to an iPhone: an index into
+    // sunnypilot/diorama_setting.py's MODES (off, usb, wifi); a stored bool's 1 reads as usb.
+    // usb holds JetlinkLink on iOS, whose gadget is the cable's network, and keeps the user's
+    // own JetlinkLink in DioramaJetlinkBefore until Diorama leaves usb
+    {"Diorama", {PERSISTENT | BACKUP, INT, "0"}},
+    {"DioramaJetlinkBefore", {PERSISTENT, INT}},
 
     // one-time markers
     {"ExperimentalAssistsDefaultOn", {PERSISTENT | BACKUP, BOOL}},  // Speed/Lead Follow Assist turned on once when they became default (params_migration_zp.py)
